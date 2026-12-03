@@ -12,3 +12,4 @@ describe('App', () => {
     expect(button).toHaveTextContent('Count is 1')
   })
 })
+
