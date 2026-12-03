@@ -2,7 +2,7 @@ name: Whatever
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -20,28 +20,25 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-        
+          node-version: "20"
+
       - name: Install dependencies
         run: npm install
-      
+
       - name: Run linter
         run: npm lint
 
       - name: Run unit tests
         run: npm test
-      
+
       - name: Build the project
         run: npm run build
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v3
         with:
-          name: build-artifacts
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.TOKEN }}
-          publish_dir: ./build
-
+        id: deployment
+        uses: action/deploy-pages@v4
